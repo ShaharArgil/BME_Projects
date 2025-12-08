@@ -1,0 +1,95 @@
+Predicting ADHD Neurofeedback Treatment Response — MATLAB Project
+1. Executive Summary
+
+“Hi, I’m Shahar Argil, and this project focuses on predicting which children with ADHD are most likely to benefit from neurofeedback treatment.
+
+I analyzed EEG and clinical data from 142 children using MATLAB, based on a publicly available dataset from the ICPSR repository, provided by L. Gene Arnold and Roger DeBeus
+(https://www.openicpsr.org/openicpsr/project/198003/version/V1/view).
+Using clustering and statistical analysis, I identified a clear subgroup — primarily young females with moderate theta–beta ratios — who showed 45 to 50 percent clinical improvement after treatment.
+The goal is to support personalized treatment decisions and help clinicians allocate resources more effectively.
+
+2. Business Problem
+
+Neurofeedback is expensive, time-consuming, and the scientific evidence is mixed.
+Clinics may commit children to 30 or 40 sessions without knowing whether they will actually benefit.
+So the central question I wanted to solve was:
+Can we predict responders before treatment starts using EEG features and demographic data?
+If the answer is yes, clinics can avoid unnecessary treatments, improve success rates, and reduce costs. Families also benefit by avoiding therapies that may not help.
+
+3. Methodology
+
+“I built the entire analytical pipeline in MATLAB, from data preparation to clustering and results interpretation.
+Data Source
+The dataset comes from the Double-Blind 2-Site Randomized Clinical Trial of Neurofeedback for ADHD, available through OpenICPSR:
+https://www.openicpsr.org/openicpsr/project/198003/version/V1/view
+It includes:
+142 children with ADHD
+EEG features (Theta, Beta, Hi-Beta, TBR)
+Demographic information (Age, Sex, Grade)
+Clinical outcomes measured by CGI-I after 6 months
+Data Preprocessing
+Loaded multiple CSV and Excel files using readtable()
+Cleaned missing values with rmmissing()
+Normalized EEG features using normalize()
+Combined everything into a unified 10-column dataset
+Exploratory Analysis
+Visualized EEG feature distributions
+Checked correlations and demographic patterns
+Evaluated the spread of TBR, theta, and beta power
+K-Means Clustering in MATLAB
+Applied K-means with several cluster counts (k = 7, 8, 9)
+Used silhouette analysis and SSE to evaluate clustering quality
+Compared cluster membership to CGI-I outcomes after clustering
+— ensuring an unbiased unsupervised approach
+Evaluation Strategy
+Because this is a clinical prediction task, I emphasized sensitivity, meaning:
+How many true responders can we correctly identify?
+This is more important than avoiding false positives because missing a child who could improve is a bigger risk clinically.
+
+4. Skills Demonstrated
+
+This project showcases a broad range of data, analytical, and biomedical skills:
+MATLAB Skills
+Table-based data handling
+Feature scaling and normalization
+K-means clustering and silhouette evaluation
+Data visualization: scatter3, boxplots, heatmaps
+Exporting results and generating structured output files
+Machine Learning & Analytics
+Unsupervised clustering for subgroup discovery
+Statistical comparison of clusters
+Interpretation of EEG-based biomarkers
+Translating a clinical problem into a data-driven framework
+Biomedical Domain Expertise
+Understanding ADHD neurophysiology
+Interpreting theta/beta ratios and EEG frequency bands
+Applying the CGI-I clinical scoring system
+
+5. Results & Clinical Recommendations
+
+The analysis produced a clear, clinically meaningful result:
+Across multiple clustering settings, one subgroup consistently emerged as a high responder group.
+High-Responder Profile
+Mostly young females
+Average age ~9.4
+Moderate theta–beta ratio (TBR)
+45–50 percent showed clinically significant improvement
+What This Means Clinically
+This suggests that neurofeedback may be substantially more effective for certain EEG-defined neurophysiological profiles.
+Clinical / Business Recommendations
+Target Neurofeedback Toward High-Probability Responders
+Using EEG profiles before treatment can prevent unnecessary therapy.
+Implement a MATLAB-Based Decision Tool
+A simple interface could input EEG values and output a responder probability.
+Improve Resource Efficiency
+Clinics reduce costs and increase treatment success rates.
+Next Steps
+Validate on larger multicenter datasets
+Add behavioral and cognitive features
+Explore alternative clustering models such as GMM or hierarchical clustering
+Closing Statement
+
+In summary, using MATLAB, EEG analysis, and unsupervised learning, this project identifies which ADHD patients are most likely to benefit from neurofeedback.
+It demonstrates how data science can directly support personalized medicine and optimize real-world clinical decision-making.
+
+Thank you — I’d be happy to explain any MATLAB code, clustering methods, or clinical interpretation in more detail.
